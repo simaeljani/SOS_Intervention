@@ -1,48 +1,60 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/ligneExpert"
     android:orientation="horizontal"
-    android:padding="10dp"
-    android:id="@+id/layoutLigne">
+    android:gravity="center_vertical"
+    android:padding="12dp"
+    android:background="#FFFFFF"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
 
+    <!-- Image de la spécialité -->
     <ImageView
-        android:id="@+id/imgIcone"
+        android:id="@+id/imgSpecialite"
         android:layout_width="50dp"
         android:layout_height="50dp"
-        android:src="@android:drawable/ic_menu_myplaces" />
+        android:contentDescription="Icône spécialité"
+        android:scaleType="fitCenter" />
 
+    <!-- Informations de l'expert -->
     <LinearLayout
+        android:orientation="vertical"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:orientation="vertical"
-        android:layout_marginStart="10dp">
+        android:paddingStart="12dp">
 
         <TextView
             android:id="@+id/txtNom"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textStyle="bold"
-            android:textSize="16sp" />
+            android:textSize="17sp"
+            android:textColor="#16324F" />
 
         <TextView
             android:id="@+id/txtSpecialite"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="14sp" />
+            android:textSize="14sp"
+            android:textColor="#52616B" />
 
         <TextView
             android:id="@+id/txtTarif"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="14sp" />
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#263238" />
+
     </LinearLayout>
 
+    <!-- Point de disponibilité -->
     <View
-        android:id="@+id/pastille"
-        android:layout_width="15dp"
-        android:layout_height="15dp"
-        android:layout_gravity="center_vertical"
-        android:background="@android:color/holo_green_dark" />
+        android:id="@+id/pointDisponibilite"
+        android:layout_width="14dp"
+        android:layout_height="14dp"
+        android:background="#2E7D32" />
+
 </LinearLayout>
