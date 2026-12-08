@@ -1,3 +1,4 @@
+
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -6,12 +7,14 @@
     android:padding="10dp"
     android:id="@+id/layoutLigne">
 
+    <!-- صورة التخصص -->
     <ImageView
         android:id="@+id/imgIcone"
         android:layout_width="50dp"
         android:layout_height="50dp"
         android:src="@android:drawable/ic_menu_myplaces" />
 
+    <!-- معلومات الخبير -->
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -39,10 +42,12 @@
             android:textSize="14sp" />
     </LinearLayout>
 
+    <!-- نقطة توضح مدى توفر الخبير -->
     <View
         android:id="@+id/pastille"
         android:layout_width="15dp"
         android:layout_height="15dp"
         android:layout_gravity="center_vertical"
         android:background="@android:color/holo_green_dark" />
+
 </LinearLayout>
