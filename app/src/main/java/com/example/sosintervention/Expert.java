@@ -11,7 +11,7 @@ public class Expert {
     private boolean estDisponible;
     private int iconeResId;
 
-
+//adhaya constructeur
     public Expert(String nom, String specialite, double tarifHoraire, String telephone, String email, double latitude, double longitude, boolean estDisponible, int iconeResId) {
         this.nom = nom;
         this.specialite = specialite;
@@ -24,7 +24,7 @@ public class Expert {
         this.iconeResId = iconeResId;
     }
 
-    // Getters
+    // edhouma el getters
     public String getNom() { return nom; }
     public String getSpecialite() { return specialite; }
     public double getTarifHoraire() { return tarifHoraire; }
