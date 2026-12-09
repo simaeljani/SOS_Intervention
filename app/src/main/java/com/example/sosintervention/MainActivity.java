@@ -24,13 +24,13 @@ public class MainActivity extends AppCompatActivity {
         // nchargiw liste fiha 12 expert
         chargerExperts();
 
-        // norebtou bin listeview wel adapter
+        // norebtouu bin listeview wel adapter
         ListView listView = findViewById(R.id.maListView);
 
         adapter = new ExpertAdapter(this, R.layout.item_expert, listeExperts);
         listView.setAdapter(adapter);
 
-        // les expert li metwafrin
+        // les experts li metwafrin
         CheckBox checkBox = findViewById(R.id.checkBoxDispo);
 
         checkBox.setOnCheckedChangeListener(
