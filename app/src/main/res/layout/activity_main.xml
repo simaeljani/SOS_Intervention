@@ -1,19 +1,21 @@
-<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="10dp">
 
+    <!-- Houni naamlou CheckBox bech l'utilisateur ynjm y5tr
+         ken yheb es experts disponibles bark -->
     <CheckBox
         android:id="@+id/checkBoxDispo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Afficher uniquement les disponibles" />
+        android:text="Afficher uniquement les disponibles"/>
 
+    <!-- Houni ListView bech naffichiw feha liste mta3 les experts -->
     <ListView
         android:id="@+id/maListView"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="match_parent"/>
 
 </LinearLayout>

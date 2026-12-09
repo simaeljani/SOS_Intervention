@@ -6,12 +6,15 @@
     android:padding="10dp"
     android:id="@+id/layoutLigne">
 
+    <!-- Houni conteneur principal, les éléments yet7attou 7dha baadhhom -->
+
     <ImageView
         android:id="@+id/imgIcone"
         android:layout_width="50dp"
         android:layout_height="50dp"
         android:src="@android:drawable/ic_menu_myplaces" />
 
+    <!-- Houni LinearLayout bech naffichiw les informations verticalement -->
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -19,6 +22,7 @@
         android:orientation="vertical"
         android:layout_marginStart="10dp">
 
+        <!-- Houni naffichiw esm l'expert -->
         <TextView
             android:id="@+id/txtNom"
             android:layout_width="match_parent"
@@ -26,12 +30,14 @@
             android:textStyle="bold"
             android:textSize="16sp" />
 
+        <!-- Houni naffichiw spécialité mta3 l'expert -->
         <TextView
             android:id="@+id/txtSpecialite"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="14sp" />
 
+        <!-- Houni naffichiw tarif mta3 l'expert -->
         <TextView
             android:id="@+id/txtTarif"
             android:layout_width="match_parent"
@@ -39,10 +45,12 @@
             android:textSize="14sp" />
     </LinearLayout>
 
+    <!-- Houni pastille sghira twarri ken l'expert disponible wala non -->
     <View
         android:id="@+id/pastille"
         android:layout_width="15dp"
         android:layout_height="15dp"
         android:layout_gravity="center_vertical"
         android:background="@android:color/holo_green_dark" />
+
 </LinearLayout>
