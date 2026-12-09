@@ -4,57 +4,66 @@ package com.example.sosintervention;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Paint;
-import android.graphics.drawable.GradientDrawable;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
-// ١) إنشاء Adapter خاص بعرض الخبراء
 public class ExpertAdapter extends ArrayAdapter<Expert> {
 
-    private final List<Expert> tousLesExperts;
-    private final LayoutInflater inflater;
+    private Context context;
+    private List<Expert> listeAffichee;
+    private List<Expert> listeComplete;
 
-    // ٢) Constructor
-    public ExpertAdapter(Context context, List<Expert> experts) {
-        super(context, 0, new ArrayList<>(experts));
+    public ExpertAdapter(Context context, int resource, List<Expert> experts) {
+        super(context, resource, experts);
 
-        tousLesExperts = new ArrayList<>(experts);
-        inflater = LayoutInflater.from(context);
+        this.context = context;
+        this.listeAffichee = experts;
+        this.listeComplete = new ArrayList<>(experts);
     }
 
-    // ٣) فلترة الخبراء دون إنشاء Adapter جديد
-    public void setAfficherDisponiblesSeulement(boolean afficher) {
+    @Override
+    public int getCount() {
+        return listeAffichee.size();
+    }
 
-        clear();
+    @Override
+    public Expert getItem(int position) {
+        return listeAffichee.get(position);
+    }
 
-        for (Expert expert : tousLesExperts) {
+    // Filtrer les experts
+    public void filtrer(boolean seulementDisponibles) {
 
-            if (!afficher || expert.isEstDisponible()) {
-                add(expert);
+        listeAffichee.clear();
+
+        if (seulementDisponibles) {
+
+            for (Expert e : listeComplete) {
+                if (e.isEstDisponible()) {
+                    listeAffichee.add(e);
+                }
             }
+
+        } else {
+            listeAffichee.addAll(listeComplete);
         }
 
-        // ٤) تحديث القائمة الحالية
         notifyDataSetChanged();
     }
 
-    // ٥) عرض كل خبير داخل سطر مخصص
     @Override
-    public View getView(int position, View convertView,
-                        ViewGroup parent) {
+    public View getView(int position, View convertView, ViewGroup parent) {
 
-        View ligne = convertView;
-
-        if (ligne == null) {
-            ligne = inflater.inflate(
+        if (convertView == null) {
+            convertView = LayoutInflater.from(context).inflate(
                     R.layout.item_expert,
                     parent,
                     false
@@ -63,64 +72,61 @@ public class ExpertAdapter extends ArrayAdapter<Expert> {
 
         Expert expert = getItem(position);
 
-        ImageView image = ligne.findViewById(R.id.imgSpecialite);
-        TextView nom = ligne.findViewById(R.id.txtNom);
-        TextView specialite = ligne.findViewById(R.id.txtSpecialite);
-        TextView tarif = ligne.findViewById(R.id.txtTarif);
-        View point = ligne.findViewById(R.id.pointDisponibilite);
+        LinearLayout layoutLigne =
+                convertView.findViewById(R.id.layoutLigne);
+
+        ImageView imgIcone =
+                convertView.findViewById(R.id.imgIcone);
+
+        TextView txtNom =
+                convertView.findViewById(R.id.txtNom);
+
+        TextView txtSpecialite =
+                convertView.findViewById(R.id.txtSpecialite);
+
+        TextView txtTarif =
+                convertView.findViewById(R.id.txtTarif);
+
+        View pastille =
+                convertView.findViewById(R.id.pastille);
 
         if (expert != null) {
 
-            // ٦) عرض معلومات الخبير
-            image.setImageResource(expert.getIconeResId());
-            nom.setText(expert.getNom());
-            specialite.setText(expert.getSpecialite());
+            txtNom.setText(expert.getNom());
+            txtSpecialite.setText(expert.getSpecialite());
+            txtTarif.setText(expert.getTarifHoraire() + " DT/h");
 
-            tarif.setText(String.format(
-                    Locale.getDefault(),
-                    "%.2f DT/h",
-                    expert.getTarifHoraire()
-            ));
+            imgIcone.setImageResource(expert.getIconeResId());
 
-            // ٧) تحديد لون نقطة التوفر
-            GradientDrawable rond = new GradientDrawable();
-            rond.setShape(GradientDrawable.OVAL);
+            // Disponibilité
+            pastille.setBackgroundColor(
+                    expert.isEstDisponible() ? Color.GREEN : Color.RED
+            );
 
-            if (expert.isEstDisponible()) {
-                rond.setColor(Color.GREEN);
-            } else {
-                rond.setColor(Color.RED);
-            }
-
-            point.setBackground(rond);
-
-            // ٨) الشرط المطلوب في DS2
+            // Expert indisponible et tarif supérieur à 50
             if (!expert.isEstDisponible()
                     && expert.getTarifHoraire() > 50) {
 
-                ligne.setBackgroundColor(Color.LTGRAY);
+                layoutLigne.setBackgroundColor(Color.LTGRAY);
+                txtTarif.setTextColor(Color.RED);
 
-                tarif.setTextColor(Color.RED);
-
-                tarif.setPaintFlags(
-                        tarif.getPaintFlags()
+                txtTarif.setPaintFlags(
+                        txtTarif.getPaintFlags()
                                 | Paint.STRIKE_THRU_TEXT_FLAG
                 );
 
             } else {
 
-                // ٩) إرجاع التصميم العادي
-                ligne.setBackgroundColor(Color.WHITE);
+                layoutLigne.setBackgroundColor(Color.WHITE);
+                txtTarif.setTextColor(Color.BLACK);
 
-                tarif.setTextColor(Color.BLACK);
-
-                tarif.setPaintFlags(
-                        tarif.getPaintFlags()
-                                & (~Paint.STRIKE_THRU_TEXT_FLAG)
+                txtTarif.setPaintFlags(
+                        txtTarif.getPaintFlags()
+                                & ~Paint.STRIKE_THRU_TEXT_FLAG
                 );
             }
         }
 
-        return ligne;
+        return convertView;
     }
 }
